@@ -4,10 +4,13 @@ import {
   WORK_EXPERIENCE,
   EDUCATION,
   PROJECTS,
+  AI_PROJECTS,
+  CLIENT_WEBSITES,
   type Author,
   type WorkExperience,
   type Education,
   type Project,
+  type ClientWebsite,
 } from "@/constants/portfolio";
 
 export async function getAuthorData(): Promise<Author | null> {
@@ -26,3 +29,11 @@ export async function getProjects(): Promise<Project[]> {
   return PROJECTS;
 }
 
+
+export async function getAIProjects(): Promise<Project[]> {
+  return AI_PROJECTS;
+}
+
+export async function getClientWebsites(): Promise<ClientWebsite[]> {
+  return CLIENT_WEBSITES;
+}

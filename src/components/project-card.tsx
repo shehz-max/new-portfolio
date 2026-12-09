@@ -17,6 +17,7 @@ import {
   FileText,
   AlertTriangle,
   CheckCircle2,
+  Play,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -90,7 +91,7 @@ function SEOSentinelMockup() {
         <div className="flex items-center gap-1.5 w-full">
           <Globe className="size-3 text-blue-400 animate-pulse" />
           <span className="text-[9px] text-blue-400 tracking-tight leading-none overflow-hidden text-ellipsis whitespace-nowrap">
-            spamscheck.com/audit
+            seo-sentinel-rose.vercel.app
           </span>
         </div>
         <div className="flex gap-1">
@@ -249,9 +250,9 @@ function ClauseGuardMockup() {
               }}
               className="text-[10px] font-extrabold text-[#ef4444] leading-none"
             >
-              34
+              AI
             </motion.span>
-            <span className="text-[5px] text-slate-400 font-bold uppercase tracking-wider">Score</span>
+            <span className="text-[5px] text-slate-400 font-bold uppercase tracking-wider">Review</span>
           </div>
         </div>
       </div>
@@ -396,7 +397,7 @@ function NexusMockup() {
           Workflow Executed
         </span>
         <span className="text-[8px] font-extrabold text-emerald-400 uppercase tracking-wider">
-          15h Saved
+          Completed
         </span>
       </motion.div>
     </div>
@@ -553,7 +554,17 @@ export function ProjectCard({
       >
         {/* Image / Mockup container */}
         <div className="relative overflow-hidden aspect-video flex-shrink-0 bg-slate-900 border-b border-border/40 select-none">
-          {id === "project-1" ? (
+          {video ? (
+            <video
+              src={video}
+              poster={image || undefined}
+              controls
+              muted
+              playsInline
+              preload="none"
+              className="w-full h-full object-contain bg-[#f8fafc]"
+            />
+          ) : id === "project-1" ? (
             <SEOSentinelMockup />
           ) : id === "project-2" ? (
             <ClauseGuardMockup />
@@ -581,7 +592,7 @@ export function ProjectCard({
           )}
 
           {/* Live demo quick-launch button on hover */}
-          {links?.find((l) => l.type === "demo")?.url && (
+          {!video && links?.find((l) => l.type === "demo")?.url && (
             <div className="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <Link
                 href={links.find((l) => l.type === "demo")!.url ?? "#"}
@@ -642,6 +653,8 @@ export function ProjectCard({
                   >
                     {isCode ? (
                       <Github className="size-3.5 shrink-0" />
+                    ) : link.type === "video" ? (
+                      <Play className="size-3.5 shrink-0" />
                     ) : (
                       <Globe className="size-3.5 shrink-0" />
                     )}

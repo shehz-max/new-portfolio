@@ -7,7 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { CinematicSection } from "@/components/cinematic-section";
 import { portableTextToPlainText } from "@/lib/utils";
 import {
+  getAIProjects,
   getAuthorData,
+  getClientWebsites,
   getEducation,
   getProjects,
   getWorkExperience,
@@ -22,12 +24,15 @@ export const dynamic = "force-static";
 export const revalidate = 604800; // 1 week
 
 export default async function Page() {
-  const [author, work, education, projects] = await Promise.all([
-    getAuthorData(),
-    getWorkExperience(),
-    getEducation(),
-    getProjects(),
-  ]);
+  const [author, work, education, projects, aiProjects, clientWebsites] =
+    await Promise.all([
+      getAuthorData(),
+      getWorkExperience(),
+      getEducation(),
+      getProjects(),
+      getAIProjects(),
+      getClientWebsites(),
+    ]);
 
   if (!author) return null;
 
@@ -166,6 +171,49 @@ export default async function Page() {
           </div>
         </div>
       </section>
+      <section id="ai-automation">
+        <div className="space-y-10 w-full py-12">
+          <BlurFade delay={BLUR_FADE_DELAY * 11}>
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground">
+                  03 — AI &amp; Automation
+                </span>
+                <div className="flex-1 h-px bg-border" />
+              </div>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                AI Systems I&apos;ve Built &amp; Led
+              </h2>
+              <p className="text-sm text-muted-foreground max-w-lg leading-relaxed">
+                A live AI SaaS delivered as project manager, a RAG contract
+                analysis platform, and production n8n automations with
+                WhatsApp alerts — each tested end to end.
+              </p>
+            </div>
+          </BlurFade>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {aiProjects.map((project, id) => (
+              <BlurFade
+                key={project._id}
+                delay={BLUR_FADE_DELAY * 12 + id * 0.08}
+              >
+                <ProjectCard
+                  key={project._id}
+                  id={project._id}
+                  title={project.title ?? ""}
+                  description={project.description ?? []}
+                  tags={project.technologies ?? []}
+                  image={project.image?.asset?.url ?? ""}
+                  video={project.video ?? ""}
+                  links={project.links ?? []}
+                  href={project.links?.[1]?.url ?? project.links?.[0]?.url ?? ""}
+                />
+              </BlurFade>
+            ))}
+          </div>
+        </div>
+      </section>
       <CinematicSection />
       <section id="projects">
         <div className="space-y-10 w-full py-12">
@@ -173,7 +221,7 @@ export default async function Page() {
             <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <span className="text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground">
-                  03 — Selected Work
+                  04 — Selected Work
                 </span>
                 <div className="flex-1 h-px bg-border" />
               </div>
@@ -208,6 +256,50 @@ export default async function Page() {
               </BlurFade>
             ))}
           </div>
+
+          {/* Client websites — compact row */}
+          <BlurFade delay={BLUR_FADE_DELAY * 14}>
+            <div className="space-y-4 pt-4">
+              <h3 className="text-lg font-bold tracking-tight">
+                Client Websites
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {clientWebsites.map((site) => (
+                  <Link
+                    key={site._id}
+                    href={site.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group rounded-xl border border-border/60 bg-card p-4 transition-all duration-300 hover:border-foreground/20 hover:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.35)]"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-sm tracking-tight">
+                        {site.title}
+                      </span>
+                      <span className="text-xs text-muted-foreground group-hover:text-foreground transition-colors">
+                        Visit ↗
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                      {site.description}
+                    </p>
+                    {site.technologies && site.technologies.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-2">
+                        {site.technologies.map((tag) => (
+                          <span
+                            key={tag}
+                            className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-medium bg-foreground/5 text-foreground/60 border border-foreground/10"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </BlurFade>
         </div>
       </section>
       <section id="contact">
@@ -236,6 +328,15 @@ export default async function Page() {
                   rel="noopener noreferrer"
                 >
                   GitHub
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href={author.social?.linkedin ?? ""}
+                  className="text-blue-500 hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
                 </Link>
                 . I&apos;ll respond whenever I can.
               </p>
