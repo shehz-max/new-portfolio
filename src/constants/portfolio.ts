@@ -185,7 +185,7 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     company: "Self-employed",
     title: "Freelance Full-Stack Developer",
     location: "Remote",
-    startDate: "Nov 2025",
+    startDate: "2025-11",
     endDate: "Present",
     description: [
       {
@@ -204,8 +204,8 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     company: "White Label Resell Company",
     title: "Project Manager",
     location: "Remote",
-    startDate: "Dec 2024",
-    endDate: "Oct 2025",
+    startDate: "2024-12",
+    endDate: "2025-10",
     url: "https://seocontent.ai",
     description: [
       {
@@ -224,8 +224,8 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     company: "White Label Resell Company",
     title: "Frontend Developer",
     location: "Remote",
-    startDate: "Mar 2024",
-    endDate: "Dec 2024",
+    startDate: "2024-03",
+    endDate: "2024-12",
     description: [
       {
         _type: "block",
@@ -243,8 +243,8 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     company: "CYPHION Technologies",
     title: "Web Development Intern",
     location: "Remote",
-    startDate: "Mar 2023",
-    endDate: "Aug 2023",
+    startDate: "2023-03",
+    endDate: "2023-08",
     description: [
       {
         _type: "block",
