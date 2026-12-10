@@ -33,12 +33,15 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: portableTextToPlainText(author.description!),
     icons: {
-      icon: author.avatar?.asset?.url
-        ? [{ url: author.avatar.asset.url, type: "image/jpeg", sizes: "any" }]
-        : "/favicon.ico",
-      shortcut: author.avatar?.asset?.url || "/favicon.ico",
+      icon: "/favicon.ico",
+      shortcut: "/favicon.ico",
       apple: author.avatar?.asset?.url
-        ? [{ url: author.avatar.asset.url, type: "image/jpeg" }]
+        ? [
+            {
+              url: `/_next/image?url=${encodeURIComponent(author.avatar.asset.url)}&w=180&q=75`,
+              type: "image/jpeg",
+            },
+          ]
         : "/favicon.ico",
     },
     openGraph: {
