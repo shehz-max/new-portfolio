@@ -2,9 +2,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { CinematicSection } from "@/components/cinematic-section";
 import { portableTextToPlainText } from "@/lib/utils";
 import {
   getAIProjects,
@@ -15,8 +13,16 @@ import {
   getWorkExperience,
 } from "@/lib/data";
 import { PortableText } from "@portabletext/react";
+import dynamicImport from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
-import { BackToTop } from "@/components/back-to-top";
+
+const CinematicSection = dynamicImport(() =>
+  import("@/components/cinematic-section").then((m) => m.CinematicSection)
+);
+const BackToTop = dynamicImport(() =>
+  import("@/components/back-to-top").then((m) => m.BackToTop)
+);
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -82,14 +88,17 @@ export default async function Page() {
               <div className="relative group">
                 {/* Animated ring effect */}
                 <div className="absolute -inset-1 bg-gradient-to-r from-primary/30 to-primary/50 rounded-full blur opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <Avatar className="size-28 border-2 border-primary/20 relative hover:border-primary/50 transition-all duration-300">
-                  <AvatarImage
+                <div className="size-28 shrink-0 overflow-hidden rounded-full border-2 border-primary/20 relative hover:border-primary/50 transition-all duration-300">
+                  <Image
                     alt={author.name ?? ""}
-                    src={author.avatar?.asset?.url ?? ""}
-                    className="object-cover hover:scale-105 transition-transform duration-300"
+                    src={author.avatar?.asset?.url ?? "/avatar.png"}
+                    width={224}
+                    height={224}
+                    priority
+                    sizes="112px"
+                    className="h-full w-full object-cover hover:scale-105 transition-transform duration-300"
                   />
-                  <AvatarFallback>{author.initials}</AvatarFallback>
-                </Avatar>
+                </div>
               </div>
             </BlurFade>
           </div>

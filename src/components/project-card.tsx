@@ -21,6 +21,66 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+
+// Defer the MP4 src (and its download) until the card is near the viewport.
+// Until then the optimized poster image is shown, so nothing heavy is in
+// the initial HTML payload.
+function LazyVideo({
+  src,
+  poster,
+  title,
+}: {
+  src: string;
+  poster?: string;
+  title: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [load, setLoad] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className="w-full h-full">
+      {load ? (
+        <video
+          src={src}
+          poster={poster || undefined}
+          controls
+          muted
+          playsInline
+          preload="none"
+          className="w-full h-full object-contain bg-[#f8fafc]"
+        />
+      ) : poster ? (
+        <Image
+          src={poster}
+          alt={title}
+          width={600}
+          height={340}
+          sizes="(max-width: 768px) 100vw, 600px"
+          className="w-full h-full object-cover"
+        />
+      ) : (
+        <div className="w-full h-full bg-[#f8fafc]" />
+      )}
+    </div>
+  );
+}
 
 interface Props {
   id?: string;
@@ -555,15 +615,7 @@ export function ProjectCard({
         {/* Image / Mockup container */}
         <div className="relative overflow-hidden aspect-video flex-shrink-0 bg-slate-900 border-b border-border/40 select-none">
           {video ? (
-            <video
-              src={video}
-              poster={image || undefined}
-              controls
-              muted
-              playsInline
-              preload="none"
-              className="w-full h-full object-contain bg-[#f8fafc]"
-            />
+            <LazyVideo src={video} poster={image || undefined} title={title} />
           ) : id === "project-1" ? (
             <SEOSentinelMockup />
           ) : id === "project-2" ? (
@@ -581,7 +633,8 @@ export function ProjectCard({
                 alt={title}
                 width={600}
                 height={340}
-                unoptimized
+                sizes="(max-width: 768px) 100vw, 600px"
+                quality={75}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.07]"
               />
             </>

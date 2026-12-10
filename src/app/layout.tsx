@@ -10,6 +10,7 @@ import "./globals.css";
 const fontSans = FontSans({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
